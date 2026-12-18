@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Два варианта дизайна Telegram-приложения «Словно» для подготовки к ЕГЭ по русскому языку.">
+  <title>Словно — дизайн-превью</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./assets/gsap.min.js"></script>
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <a class="skip" href="#screen">Перейти к макету</a>
+  <header class="masthead">
+    <strong class="wordmark"><span aria-hidden="true"></span>Словно</strong>
+    <a class="guide-link" href="./review.html">Сценарии и решения <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="studio">
+    <aside class="controls" aria-label="Управление макетом">
+      <h1 class="studio-title">Дизайн<br> Словно</h1>
+      <p class="studio-intro">Сравни два варианта интерфейса для ЕГЭ по русскому языку.</p>
+      <div id="styles" class="segmented" role="group" aria-label="Вариант дизайна">
+        <button data-setting="style" data-value="journal" aria-pressed="true">Журнал</button>
+        <button data-setting="style" data-value="fields" aria-pressed="false">Поля</button>
+      </div>
+      <div class="scenario-head">
+        <h2>Экраны</h2>
+        <div class="segmented task-switch" role="group" aria-label="Задание">
+          <button data-setting="task" data-value="4" aria-pressed="true">№ 4</button>
+          <button data-setting="task" data-value="9" aria-pressed="false">№ 9</button>
+        </div>
+      </div>
+      <nav id="scenarios" class="scenarios" aria-label="Экраны макета"></nav>
+    </aside>
+    <section class="preview" aria-label="Интерактивный макет">
+      <div class="preview-top">
+        <strong id="preview-label">Журнал</strong>
+        <div class="segmented theme-switch" role="group" aria-label="Тема макета">
+          <button data-setting="theme" data-value="light" aria-pressed="true">Светлая</button>
+          <button data-setting="theme" data-value="dark" aria-pressed="false">Тёмная</button>
+        </div>
+      </div>
+      <div class="device" data-style="journal" data-theme="light">
+        <div class="app-header" id="app-header"></div>
+        <section id="screen" class="screen" tabindex="-1" aria-label="Текущий экран"></section>
+        <div id="app-footer"></div>
+      </div>
+    </section>
+    <aside class="spec" aria-label="Настройки и детали">
+      <section>
+        <h2 id="scenario-title">Главная</h2>
+        <p id="scenario-note"></p>
+        <div class="review-view">
+          <label for="width">Ширина макета</label>
+          <select id="width">
+            <option value="auto">По окну</option>
+            <option value="390">390 px</option>
+            <option value="320">320 px</option>
+          </select>
+        </div>
+      </section>
+      <section>
+        <h2>Палитра</h2>
+        <ul class="swatches" id="swatches"></ul>
+      </section>
+      <section>
+        <h2>Типографика</h2>
+        <div id="type-sample" class="type-sample" aria-hidden="true">Аа<span>́</span></div>
+        <p id="type-caption"></p>
+      </section>
+      <section>
+        <h2>Движение</h2>
+        <p>Переход между экранами, раскрытие карточки и появление обратной связи.</p>
+        <label class="toggle"><input id="motion" type="checkbox" checked> Анимация</label>
+        <label class="toggle"><input id="large" type="checkbox"> Крупный текст</label>
+        <button class="text-button" data-action="reset">Сбросить макет</button>
+      </section>
+      <p class="preview-note">Учебные примеры и демонстрационный прогресс. Состояние сбрасывается при обновлении.</p>
+    </aside>
+  </main>
+  <footer class="studio-footer">Версия 1 · На согласовании <a href="./review.html">Как проверить макет ↗</a></footer>
+</body>
+</html>
